@@ -1,0 +1,18 @@
+{
+    "name": "niagahub-vps-monorepo",
+    "version": "1.0.0",
+    "private": true,
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ],
+    "scripts": {
+        "dev:market": "npm run dev --workspace=@apps/thefamousmarket",
+        "dev:bot": "npm run start --workspace=niagabot-worker",
+        "build": "npm run build --workspaces",
+        "start": "npm run start --workspaces"
+    },
+    "devDependencies": {
+        "turbo": "latest"
+    }
+}

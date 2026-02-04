@@ -1,0 +1,43 @@
+{
+    "version": "1.0.0",
+    "profile": "whatsapp",
+    "port": 18789,
+    "providers": {
+        "google-antigravity": {
+            "type": "oauth",
+            "model": "gemini-2.0-flash-exp",
+            "enabled": true
+        }
+    },
+    "channels": {
+        "whatsapp": {
+            "enabled": true,
+            "type": "baileys",
+            "sessionPath": "/app/data/session",
+            "rateLimit": {
+                "messagesPerMinute": 30,
+                "jitterMin": 500,
+                "jitterMax": 1500
+            },
+            "filter": {
+                "allowedNumbers": [],
+                "blockGroups": true,
+                "onlyPersonal": true
+            }
+        }
+    },
+    "hooks": {
+        "onMessage": {
+            "enabled": true,
+            "forward": {
+                "type": "supabase",
+                "table": "jobs",
+                "createJob": true
+            }
+        }
+    },
+    "security": {
+        "controlUI": false,
+        "requireAuth": true
+    }
+}

@@ -1,0 +1,47 @@
+[Unit]
+Description=NiagaBot Gateway Service
+Documentation=https://github.com/niagahub/niagabot
+After=network.target
+
+[Service]
+Type=simple
+User=niagahub
+Group=niagahub
+WorkingDirectory=/home/niagahub/.clawdbot
+
+# Environment
+Environment=NODE_ENV=production
+Environment=GATEWAY_PORT=18789
+
+# Start command
+ExecStart=/home/niagahub/.local/share/pnpm/clawdbot gateway
+ExecReload=/bin/kill -HUP $MAINPID
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=append:/home/niagahub/niagahub/logs/gateway.log
+StandardError=append:/home/niagahub/niagahub/logs/gateway.error.log
+
+# Resource limits
+LimitNOFILE=65536
+MemoryMax=512M
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/niagahub/.clawdbot /home/niagahub/niagahub/logs
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+
+# Installation commands:
+# sudo cp niagabot.service /etc/systemd/system/
+# sudo systemctl daemon-reload
+# sudo systemctl enable niagabot
+# sudo systemctl start niagabot
+# sudo systemctl status niagabot

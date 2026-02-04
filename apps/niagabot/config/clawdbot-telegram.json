@@ -1,0 +1,36 @@
+{
+    "version": "1.0.0",
+    "profile": "telegram",
+    "port": 19001,
+    "providers": {
+        "google-antigravity": {
+            "type": "oauth",
+            "model": "gemini-2.0-flash-exp",
+            "enabled": true
+        }
+    },
+    "channels": {
+        "telegram": {
+            "enabled": true,
+            "type": "bot",
+            "token": "${TELEGRAM_BOT_TOKEN}",
+            "webhookUrl": null,
+            "allowedUsers": [],
+            "allowGroups": false
+        }
+    },
+    "hooks": {
+        "onMessage": {
+            "enabled": true,
+            "forward": {
+                "type": "supabase",
+                "table": "jobs",
+                "createJob": true
+            }
+        }
+    },
+    "security": {
+        "controlUI": false,
+        "requireAuth": true
+    }
+}

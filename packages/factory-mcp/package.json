@@ -1,0 +1,19 @@
+{
+    "name": "@packages/factory-mcp",
+    "version": "1.0.0",
+    "private": true,
+    "main": "index.ts",
+    "scripts": {
+        "start": "tsx index.ts"
+    },
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "latest",
+        "fs-extra": "^11.2.0",
+        "octokit": "^4.0.2",
+        "dotenv": "^16.4.5"
+    },
+    "devDependencies": {
+        "tsx": "^4.19.0",
+        "typescript": "^5.6.2"
+    }
+}

@@ -1,0 +1,94 @@
+version: "3.8"
+
+services:
+  # Redis for job queue
+  redis:
+    image: redis:7-alpine
+    container_name: niagabot-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # WhatsApp Gateway (Baileys)
+  gateway-whatsapp:
+    image: openinterpreter/open-interpreter:latest
+    container_name: niagabot-whatsapp
+    restart: unless-stopped
+    ports:
+      - "18789:18789"
+    environment:
+      - NIAGABOT_PROFILE=whatsapp
+      - NIAGABOT_PORT=18789
+      - REDIS_URL=redis://redis:6379
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_KEY=${SUPABASE_SERVICE_KEY}
+      - LOG_LEVEL=info
+    volumes:
+      - ./config/clawdbot-whatsapp.json:/app/clawdbot.json:ro
+      - ./data/whatsapp:/app/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:18789/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Telegram Gateway
+  gateway-telegram:
+    image: openinterpreter/open-interpreter:latest
+    container_name: niagabot-telegram
+    restart: unless-stopped
+    ports:
+      - "19001:19001"
+    environment:
+      - NIAGABOT_PROFILE=telegram
+      - NIAGABOT_PORT=19001
+      - REDIS_URL=redis://redis:6379
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_KEY=${SUPABASE_SERVICE_KEY}
+      - LOG_LEVEL=info
+    volumes:
+      - ./config/clawdbot-telegram.json:/app/clawdbot.json:ro
+      - ./data/telegram:/app/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:19001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Job Worker (Node.js)
+  worker:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_KEY=${SUPABASE_SERVICE_KEY}
+      - NIAGABOT_WA_URL=http://gateway-whatsapp:18789
+      - NIAGABOT_TG_URL=http://gateway-telegram:19001
+      - WORKER_CONCURRENCY=5
+    depends_on:
+      redis:
+        condition: service_healthy
+
+volumes:
+  redis_data:
+
+networks:
+  default:
+    name: niagabot-network

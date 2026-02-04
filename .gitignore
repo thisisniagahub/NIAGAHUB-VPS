@@ -1,0 +1,71 @@
+# ===================
+# NIAGAHUB VPS - Git Ignore
+# ===================
+
+# ⚠️ SECURITY: Environment & Secrets
+.env
+.env.*
+*.env
+!.env.example
+*.secret
+*.token
+*.key
+*.pem
+!*.pub
+credentials/
+secrets/
+
+# ⚠️ Clawdbot/OpenClaw SENSITIVE DATA (JANGAN PUSH!)
+clawdbot-backup/
+.clawdbot/
+vps_openclaw.json
+
+# ⚠️ Session data
+**/sessions/*.json
+**/sessions/*.jsonl
+**/sessions/*.lock
+
+# Node modules
+node_modules/
+.pnpm-store/
+
+# Build outputs
+.next/
+dist/
+build/
+out/
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.tmp
+*.temp
+.cache/
+
+# Prisma
+prisma/*.db
+prisma/*.db-journal
+
+# SSL Certificates
+*.crt
+*.cer
+ssl/
+
+# Unified sessions (sensitive)
+.unified/
+
+# configs (may contain passwords)
+configs/*.json
+!configs/*.example.json

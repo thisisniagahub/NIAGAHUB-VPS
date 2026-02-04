@@ -1,0 +1,27 @@
+{
+    "name": "@packages/ui",
+    "version": "1.0.0",
+    "private": true,
+    "main": "./index.ts",
+    "types": "./index.ts",
+    "exports": {
+        ".": "./index.ts",
+        "./utils": "./utils.ts",
+        "./components/*": "./components/*.tsx"
+    },
+    "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^2.3.0",
+        "lucide-react": "^0.378.0",
+        "framer-motion": "^11.1.7"
+    },
+    "peerDependencies": {
+        "react": "^18.0.0",
+        "react-dom": "^18.0.0"
+    },
+    "devDependencies": {
+        "@types/react": "^18.2.0",
+        "@types/react-dom": "^18.2.0",
+        "typescript": "^5.3.3"
+    }
+}
